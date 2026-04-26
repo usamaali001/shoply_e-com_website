@@ -3,31 +3,58 @@
 @tailwind utilities;
 
 :root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+  --background: 42 33% 97%;
+  --foreground: 220 18% 10%;
+  --primary: 87 24% 31%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 35 26% 91%;
+  --secondary-foreground: 220 18% 10%;
+  --muted: 36 25% 92%;
+  --muted-foreground: 220 9% 44%;
+  --accent: 87 20% 88%;
+  --accent-foreground: 220 18% 10%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 35 19% 83%;
+  --input: 35 19% 83%;
+  --ring: 87 24% 31%;
+  --card: 42 33% 98%;
+  --card-foreground: 220 18% 10%;
+  --popover: 42 33% 98%;
+  --popover-foreground: 220 18% 10%;
+  --radius-md: 0.625rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
+.dark {
+  --background: 220 18% 8%;
+  --foreground: 42 33% 96%;
+  --primary: 82 25% 62%;
+  --primary-foreground: 220 18% 8%;
+  --secondary: 220 13% 16%;
+  --secondary-foreground: 42 33% 96%;
+  --muted: 220 13% 15%;
+  --muted-foreground: 40 10% 70%;
+  --accent: 87 17% 22%;
+  --accent-foreground: 42 33% 96%;
+  --destructive: 0 66% 55%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 220 13% 20%;
+  --input: 220 13% 20%;
+  --ring: 82 25% 62%;
+  --card: 220 18% 10%;
+  --card-foreground: 42 33% 96%;
+  --popover: 220 18% 10%;
+  --popover-foreground: 42 33% 96%;
+}
+
+* {
+  border-color: hsl(var(--border));
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-feature-settings:
+    "rlig" 1,
+    "calt" 1;
 }
