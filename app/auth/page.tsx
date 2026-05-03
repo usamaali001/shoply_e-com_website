@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 
 export default function AuthPage() {
   return (
-    <section className="mx-auto grid max-w-md px-4 py-20">
-      <div className="rounded-2xl border p-6 shadow-sm">
-        <h1 className="text-3xl font-bold">Login / Signup</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+    <section className="mx-auto grid max-w-md px-6 py-20">
+      <div className="rounded-xl border bg-surface p-6 shadow-soft">
+        <h1 className="text-3xl font-semibold tracking-tight">
+          Login / Signup
+        </h1>
+        <p className="mt-2 text-sm text-text-secondary">
           Supabase-ready UI. Auth is mocked for now.
         </p>
 

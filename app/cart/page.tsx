@@ -12,24 +12,24 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <section className="mx-auto max-w-3xl px-4 py-20 text-center">
+      <section className="mx-auto max-w-3xl px-6 py-20 text-center">
         <h1 className="text-4xl font-semibold tracking-tight">
           Your cart is empty
         </h1>
-        <p className="mt-3 text-muted-foreground">
+        <p className="mt-3 text-text-secondary">
           Add a few refined essentials before checkout.
         </p>
-        <Link href="/products">
-          <Button className="mt-6">Browse Products</Button>
-        </Link>
+        <Button asChild className="mt-6">
+          <Link href="/products">Browse Products</Link>
+        </Button>
       </section>
     );
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-12">
+    <section className="mx-auto max-w-5xl px-6 py-16">
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-text-muted">
           Review order
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">Cart</h1>
@@ -42,7 +42,7 @@ export default function CartPage() {
           ))}
         </div>
 
-        <div className="h-fit rounded-xl border bg-card/70 p-5">
+        <div className="h-fit rounded-xl border bg-surface p-5 shadow-soft">
           <h2 className="text-xl font-semibold">Order Summary</h2>
 
           <div className="mt-5 flex justify-between">
@@ -54,9 +54,9 @@ export default function CartPage() {
             <span>{totalPrice >= 150 ? "Free" : formatPrice(12)}</span>
           </div>
 
-          <Link href="/checkout">
-            <Button className="mt-6 w-full">Checkout</Button>
-          </Link>
+          <Button asChild className="mt-6 w-full">
+            <Link href="/checkout">Checkout</Link>
+          </Button>
         </div>
       </div>
     </section>

@@ -13,12 +13,13 @@ export function CartItem({ item }: { item: CartItemType }) {
   const removeItem = useCart((state) => state.removeItem);
 
   return (
-    <div className="flex gap-4 rounded-xl border bg-card/70 p-4">
+    <div className="flex gap-4 rounded-xl border bg-surface p-4 shadow-soft transition-all duration-300 hover:-translate-y-1">
       <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-lg bg-muted">
         <Image
           src={item.image}
           alt={item.title}
           fill
+          sizes="80px"
           className="object-cover"
         />
       </div>

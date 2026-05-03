@@ -60,9 +60,9 @@ export function CartDrawer() {
                   Add refined essentials to start your order.
                 </p>
                 <SheetClose asChild>
-                  <Link href="/products">
-                    <Button className="mt-5">Browse Products</Button>
-                  </Link>
+                  <Button asChild className="mt-5">
+                    <Link href="/products">Browse Products</Link>
+                  </Button>
                 </SheetClose>
               </div>
             </div>
@@ -97,17 +97,17 @@ export function CartDrawer() {
               </div>
 
               <SheetClose asChild>
-                <Link href="/checkout">
-                  <Button className="w-full">Checkout</Button>
-                </Link>
+                <Button asChild className="w-full">
+                  <Link href="/checkout">Checkout</Link>
+                </Button>
               </SheetClose>
 
               <SheetClose asChild>
-                <Link href="/cart">
-                  <Button variant="outline" className="w-full">
+                <Button asChild variant="outline" className="w-full">
+                  <Link href="/cart">
                     View Cart
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </SheetClose>
             </div>
           </SheetFooter>

@@ -54,13 +54,13 @@ export default function ProductDetailPage({
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 pb-28 md:pb-12">
+    <section className="mx-auto max-w-7xl px-6 py-12 pb-28 md:pb-16">
       <nav className="mb-8 flex items-center gap-2 text-sm text-muted-foreground">
-        <Link href="/" className="transition hover:text-foreground">
+        <Link href="/" className="transition-all duration-300 hover:text-foreground">
           Home
         </Link>
         <ChevronRight className="h-4 w-4" />
-        <Link href="/products" className="transition hover:text-foreground">
+        <Link href="/products" className="transition-all duration-300 hover:text-foreground">
           Products
         </Link>
         <ChevronRight className="h-4 w-4" />
@@ -70,13 +70,14 @@ export default function ProductDetailPage({
       <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         <BlurFade>
           <div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted md:aspect-square">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-muted shadow-soft md:aspect-square">
               <Image
                 src={selectedImage}
                 alt={product.title}
                 fill
                 priority
-                className="object-cover transition duration-500"
+                sizes="(min-width: 1024px) 52vw, 100vw"
+                className="object-cover transition-transform duration-500"
               />
             </div>
 
@@ -86,7 +87,7 @@ export default function ProductDetailPage({
                   key={image}
                   type="button"
                   onClick={() => setSelectedImage(image)}
-                  className={`relative aspect-square overflow-hidden rounded-lg border bg-muted transition ${
+                  className={`relative aspect-square overflow-hidden rounded-lg border bg-muted transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] ${
                     selectedImage === image
                       ? "border-primary ring-2 ring-primary/20"
                       : "hover:border-foreground/30"
@@ -96,6 +97,7 @@ export default function ProductDetailPage({
                     src={image}
                     alt={product.title}
                     fill
+                    sizes="96px"
                     className="object-cover"
                   />
                 </button>
@@ -118,7 +120,7 @@ export default function ProductDetailPage({
               )}
 
               {product.stockStatus && (
-                <span className="rounded-full border bg-card px-3 py-1 text-sm text-muted-foreground">
+                <span className="rounded-full border bg-surface px-3 py-1 text-sm text-muted-foreground">
                   {product.stockStatus}
                 </span>
               )}
@@ -179,7 +181,7 @@ export default function ProductDetailPage({
                   {product.colors.map((color) => (
                     <span
                       key={color}
-                      className="rounded-full border bg-card px-3 py-1 text-sm text-muted-foreground"
+                      className="rounded-full border bg-surface px-3 py-1 text-sm text-muted-foreground"
                     >
                       {color}
                     </span>
@@ -209,7 +211,7 @@ export default function ProductDetailPage({
             </div>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border bg-card/70 p-4">
+              <div className="rounded-xl border bg-surface p-4 shadow-soft transition-all duration-300 hover:-translate-y-1">
                 <Truck className="mb-3 h-5 w-5 text-primary" />
                 <h3 className="font-semibold">Free Shipping</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -217,7 +219,7 @@ export default function ProductDetailPage({
                 </p>
               </div>
 
-              <div className="rounded-xl border bg-card/70 p-4">
+              <div className="rounded-xl border bg-surface p-4 shadow-soft transition-all duration-300 hover:-translate-y-1">
                 <RotateCcw className="mb-3 h-5 w-5 text-primary" />
                 <h3 className="font-semibold">Easy Returns</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -225,7 +227,7 @@ export default function ProductDetailPage({
                 </p>
               </div>
 
-              <div className="rounded-xl border bg-card/70 p-4">
+              <div className="rounded-xl border bg-surface p-4 shadow-soft transition-all duration-300 hover:-translate-y-1">
                 <ShieldCheck className="mb-3 h-5 w-5 text-primary" />
                 <h3 className="font-semibold">Secure Checkout</h3>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -240,7 +242,7 @@ export default function ProductDetailPage({
       {relatedProducts.length > 0 && (
         <div className="mt-20">
           <div className="mb-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-text-muted">
               Complete the edit
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">
@@ -248,7 +250,7 @@ export default function ProductDetailPage({
             </h2>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
             {relatedProducts.map((item, index) => (
               <ProductCard key={item.id} product={item} delay={index * 0.05} />
             ))}

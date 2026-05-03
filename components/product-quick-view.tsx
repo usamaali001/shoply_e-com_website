@@ -47,13 +47,14 @@ export function ProductQuickView({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl overflow-hidden p-0 sm:max-w-3xl">
+      <DialogContent className="max-w-3xl overflow-hidden bg-surface p-0 shadow-hover sm:max-w-3xl">
         <div className="grid md:grid-cols-[0.95fr_1.05fr]">
           <div className="relative aspect-square bg-muted md:aspect-auto">
             <Image
               src={product.image}
               alt={product.title}
               fill
+              sizes="(min-width: 768px) 45vw, 100vw"
               className="object-cover"
             />
           </div>
@@ -117,11 +118,14 @@ export function ProductQuickView({
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <Button onClick={addToCart}>Add to Cart</Button>
 
-              <Link href={`/products/${product.slug}`} onClick={() => onOpenChange(false)}>
-                <Button variant="outline" className="w-full">
+              <Button asChild variant="outline" className="w-full">
+                <Link
+                  href={`/products/${product.slug}`}
+                  onClick={() => onOpenChange(false)}
+                >
                   View Details
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>

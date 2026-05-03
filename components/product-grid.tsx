@@ -66,12 +66,12 @@ export function ProductGrid({ products }: { products: Product[] }) {
         {hasActiveFilters && (
           <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
             {search && (
-              <span className="rounded-full border bg-card px-3 py-1">
+              <span className="rounded-full border bg-surface px-3 py-1 shadow-sm">
                 Search: {search}
               </span>
             )}
             {category !== "All" && (
-              <span className="rounded-full border bg-card px-3 py-1">
+              <span className="rounded-full border bg-surface px-3 py-1 shadow-sm">
                 {category}
               </span>
             )}
@@ -80,7 +80,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
       </div>
 
       {filteredProducts.length === 0 ? (
-        <div className="rounded-xl border bg-card p-10 text-center">
+        <div className="rounded-xl border bg-surface p-10 text-center shadow-soft">
           <h3 className="text-xl font-semibold">No pieces found</h3>
           <p className="mx-auto mt-2 max-w-sm text-muted-foreground">
             Try a broader search or reset the current filters to return to the
@@ -95,7 +95,7 @@ export function ProductGrid({ products }: { products: Product[] }) {
           </button>
         </div>
       ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {filteredProducts.map((product, index) => (
             <ProductCard
               key={product.id}

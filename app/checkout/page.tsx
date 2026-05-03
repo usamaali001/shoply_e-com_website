@@ -66,7 +66,7 @@ export default function CheckoutPage() {
 
   if (orderPlaced) {
     return (
-      <section className="mx-auto max-w-2xl px-4 py-20 text-center">
+      <section className="mx-auto max-w-2xl px-6 py-20 text-center">
         <span className="mx-auto grid h-14 w-14 place-items-center rounded-xl bg-primary/10 text-primary">
           <CheckCircle2 className="h-7 w-7" />
         </span>
@@ -76,33 +76,33 @@ export default function CheckoutPage() {
         <p className="mt-3 text-muted-foreground">
           Your demo order for {formatPrice(orderTotal)} has been placed.
         </p>
-        <Link href="/products">
-          <Button className="mt-8">Continue Shopping</Button>
-        </Link>
+        <Button asChild className="mt-8">
+          <Link href="/products">Continue Shopping</Link>
+        </Button>
       </section>
     );
   }
 
   if (items.length === 0) {
     return (
-      <section className="mx-auto max-w-2xl px-4 py-20 text-center">
+      <section className="mx-auto max-w-2xl px-6 py-20 text-center">
         <h1 className="text-4xl font-semibold tracking-tight">
           Your cart is empty
         </h1>
-        <p className="mt-3 text-muted-foreground">
+        <p className="mt-3 text-text-secondary">
           Add products before starting checkout.
         </p>
-        <Link href="/products">
-          <Button className="mt-6">Browse Products</Button>
-        </Link>
+        <Button asChild className="mt-6">
+          <Link href="/products">Browse Products</Link>
+        </Button>
       </section>
     );
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-12">
+    <section className="mx-auto max-w-5xl px-6 py-16">
       <div className="mb-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-text-muted">
           Demo checkout
         </p>
         <h1 className="mt-3 text-4xl font-semibold tracking-tight">
@@ -111,7 +111,10 @@ export default function CheckoutPage() {
       </div>
 
       <div className="grid gap-8 md:grid-cols-[1fr_320px]">
-        <form className="space-y-5 rounded-xl border bg-card/70 p-5" onSubmit={placeOrder}>
+        <form
+          className="space-y-5 rounded-xl border bg-surface p-5 shadow-soft"
+          onSubmit={placeOrder}
+        >
           <h2 className="text-xl font-semibold">Customer Information</h2>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -166,7 +169,7 @@ export default function CheckoutPage() {
           )}
         </form>
 
-        <div className="h-fit rounded-xl border bg-card/70 p-5">
+        <div className="h-fit rounded-xl border bg-surface p-5 shadow-soft">
           <h2 className="text-xl font-semibold">Summary</h2>
           <div className="mt-5 space-y-3 text-sm">
             <div className="flex justify-between">

@@ -111,7 +111,7 @@ export function ProductFilters({
 
   return (
     <div className="mb-8">
-      <div className="hidden rounded-xl border bg-card/70 p-4 shadow-sm md:block">
+      <div className="hidden rounded-xl border bg-surface/80 p-4 shadow-soft backdrop-blur md:block">
         <div className="grid items-end gap-4 md:grid-cols-[1fr_1.3fr_220px_auto]">
           <div className="space-y-2">
             <Label htmlFor="desktop-product-search">Search</Label>
@@ -182,7 +182,7 @@ export function ProductFilters({
         </div>
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline">
+            <Button variant="outline" className="bg-surface shadow-sm">
               <SlidersHorizontal className="h-4 w-4" />
               Filter
             </Button>

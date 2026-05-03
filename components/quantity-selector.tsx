@@ -23,7 +23,7 @@ export function QuantitySelector({
   return (
     <div
       className={cn(
-        "inline-flex h-10 items-center rounded-lg border bg-background",
+        "inline-flex h-10 items-center rounded-lg border bg-surface shadow-sm",
         className,
       )}
     >
