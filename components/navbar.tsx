@@ -30,10 +30,13 @@ export function Navbar() {
     href === "/" ? pathname === href : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-foreground text-background">
+    <header className="sticky top-0 z-50 border-b border-white/20 bg-white/70 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/65">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-lg font-semibold tracking-tight transition-all duration-300 hover:scale-[1.03] active:scale-[0.98]"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground shadow-soft">
             <ShoppingBag className="h-4 w-4" />
           </span>
           Auraluxe
@@ -45,8 +48,8 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "text-sm text-muted-foreground transition hover:text-foreground",
-                isActive(item.href) && "font-medium text-foreground",
+                "text-sm font-medium text-text-secondary transition-all duration-300 hover:scale-[1.03] hover:text-primary active:scale-[0.98]",
+                isActive(item.href) && "text-foreground",
               )}
             >
               {item.label}
@@ -60,7 +63,7 @@ export function Navbar() {
           <Button
             variant="outline"
             size="icon"
-            className="relative"
+            className="relative bg-white/50 shadow-sm backdrop-blur dark:bg-white/5"
             aria-label="Open cart"
             onClick={openCart}
           >
@@ -93,7 +96,7 @@ export function Navbar() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "rounded-lg px-3 py-3 text-sm text-muted-foreground transition hover:bg-muted hover:text-foreground",
+                        "rounded-lg px-3 py-3 text-sm text-muted-foreground transition-all duration-300 hover:bg-muted hover:text-foreground active:scale-[0.98]",
                         isActive(item.href) && "bg-muted font-medium text-foreground",
                       )}
                     >

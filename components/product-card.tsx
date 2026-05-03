@@ -24,9 +24,11 @@ function getSalePercentage(product: Product) {
 export function ProductCard({
   product,
   delay = 0,
+  priority = false,
 }: {
   product: Product;
   delay?: number;
+  priority?: boolean;
 }) {
   const [quickViewOpen, setQuickViewOpen] = useState(false);
   const [wishlisted, setWishlisted] = useState(false);
@@ -47,7 +49,7 @@ export function ProductCard({
   return (
     <>
       <BlurFade delay={delay} inView>
-        <Card className="group overflow-hidden rounded-xl border bg-card/80 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+        <Card className="group gap-0 overflow-hidden rounded-xl border border-border/80 bg-surface py-0 shadow-soft transition-all duration-300 hover:-translate-y-2 hover:scale-[1.01] hover:shadow-hover active:scale-[0.98] dark:border-white/10">
           <div className="relative">
             <Link href={`/products/${product.slug}`} aria-label={product.title}>
               <div className="relative aspect-[4/5] overflow-hidden bg-muted">
@@ -55,7 +57,9 @@ export function ProductCard({
                   src={product.image}
                   alt={product.title}
                   fill
-                  className="object-cover transition duration-700 group-hover:scale-105"
+                  priority={priority}
+                  sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
             </Link>
@@ -92,7 +96,7 @@ export function ProductCard({
               type="button"
               variant="outline"
               size="icon"
-              className="absolute bottom-3 right-3 bg-background/90 opacity-100 shadow-sm backdrop-blur transition sm:opacity-0 sm:group-hover:opacity-100"
+              className="absolute bottom-3 right-3 bg-background/90 opacity-100 shadow-sm backdrop-blur transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100"
               aria-label={`Quick view ${product.title}`}
               onClick={() => setQuickViewOpen(true)}
             >

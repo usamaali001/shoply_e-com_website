@@ -3,8 +3,8 @@ import { categories } from "@/lib/mock-data";
 
 export function Footer() {
   return (
-    <footer className="border-t bg-card/40">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 md:grid-cols-[1.3fr_1fr_1fr]">
+    <footer className="border-t bg-surface/50">
+      <div className="mx-auto grid max-w-7xl gap-10 px-6 py-10 md:grid-cols-[1.3fr_1fr_1fr]">
         <div>
           <Link href="/" className="text-lg font-semibold tracking-tight">
             Auraluxe
@@ -24,7 +24,7 @@ export function Footer() {
                 <Link
                   key={category}
                   href="/products"
-                  className="text-sm text-muted-foreground transition hover:text-foreground"
+                  className="text-sm text-muted-foreground transition-all duration-300 hover:text-foreground"
                 >
                   {category}
                 </Link>
@@ -43,8 +43,8 @@ export function Footer() {
       </div>
 
       <div className="border-t py-5">
-        <div className="mx-auto max-w-7xl px-4 text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Auraluxe. All rights reserved.
+        <div className="mx-auto max-w-7xl px-6 text-sm text-muted-foreground">
+          &copy; {new Date().getFullYear()} Auraluxe. All rights reserved.
         </div>
       </div>
     </footer>
