@@ -30,6 +30,15 @@ const config: Config = {
         "card-foreground": "hsl(var(--card-foreground))",
         popover: "hsl(var(--popover))",
         "popover-foreground": "hsl(var(--popover-foreground))",
+        surface: "hsl(var(--card) / <alpha-value>)",
+        "muted-bg": "hsl(var(--muted) / <alpha-value>)",
+        "text-primary": "hsl(var(--foreground) / <alpha-value>)",
+        "text-secondary": "hsl(var(--muted-foreground) / <alpha-value>)",
+        "text-muted": "hsl(var(--muted-foreground) / <alpha-value>)",
+      },
+      boxShadow: {
+        soft: "0 18px 60px -35px rgb(15 23 42 / 0.45)",
+        hover: "0 28px 80px -42px rgb(15 23 42 / 0.65)",
       },
       borderRadius: {
         md: "var(--radius-md)",
